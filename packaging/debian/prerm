@@ -1,0 +1,4 @@
+#!/bin/sh
+# Made with Open Code (AI) for the world
+set -e
+exit 0

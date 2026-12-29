@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Made with Open Code (AI) for the world
+set -euo pipefail
+
+APP="/usr/lib/open-code-contingent"
+CONFIG="${XDG_CONFIG_HOME:-${HOME}/.config}/open-code-contingent/settings.json"
+PORT="$(php -r '$d = json_decode(@file_get_contents($argv[1]), true); $v = isset($d["port"]) ? $d["port"] : 8094; echo is_scalar($v) ? $v : 8094;' "$CONFIG")"
+URL="http://127.0.0.1:${PORT}/"
+LOG="${XDG_RUNTIME_DIR:-/tmp}/open-code-contingent.log"
+
+if ! curl -fsS -m 2 -o /dev/null "$URL"; then
+    nohup "$APP/start-server.sh" >"$LOG" 2>&1 &
+    for _ in $(seq 1 20); do
+        sleep 0.25
+        if curl -fsS -m 2 -o /dev/null "$URL"; then
+            break
+        fi
+    done
+fi
+
+if command -v xdg-open >/dev/null 2>&1; then
+    xdg-open "$URL" >/dev/null 2>&1 || true
+elif command -v sensible-browser >/dev/null 2>&1; then
+    sensible-browser "$URL" >/dev/null 2>&1 || true
+else
+    printf '%s\n' "$URL"
+fi

@@ -1,0 +1,84 @@
+{
+  "name": "open-code-contingent",
+  "app": "Open Code Contingent",
+  "version": "1.0.0",
+  "release": 1,
+  "summary": "Live quota display for Open Code",
+  "description": [
+    "Shows the current Open Code usage and quota.",
+    "Linux ships a web interface with a settings page, a local-only switch and the automatic translation standard.",
+    "Windows ships a local GUI without a web server.",
+    "Credentials are stored encrypted per user."
+  ],
+  "homepage": "https://opencode.ai",
+  "license": "CC0-1.0",
+  "maintainer": "Open Code (AI) with @FriendlyHacker <noreply@localhost>",
+  "depends": {
+    "deb": [
+      "php-cli (>= 8.2)",
+      "php-curl",
+      "curl",
+      "ca-certificates"
+    ],
+    "rpm": [
+      "php-cli",
+      "php-curl",
+      "curl",
+      "ca-certificates"
+    ],
+    "arch": [
+      "php",
+      "curl",
+      "ca-certificates"
+    ]
+  },
+  "targets": [
+    "deb",
+    "rpm",
+    "arch",
+    "exe"
+  ],
+  "outputs": {
+    "deb_debian": "Open_Code_Contingent_Debian.deb",
+    "deb_ubuntu": "Open_Code_Contingent_Ubuntu.deb",
+    "deb_debian_arm64": "Open_Code_Contingent_Debian_ARM64.deb",
+    "deb_ubuntu_arm64": "Open_Code_Contingent_Ubuntu_ARM64.deb",
+    "rpm": "Open_Code_Contingent_Fedora.rpm",
+    "arch": "Open_Code_Contingent_Arch.pkg.tar.zst",
+    "exe_app": "OpenCodeContingent.exe",
+    "exe_setup": "OpenCodeContingent-Setup.exe"
+  },
+  "linux_root": "packaging/linux-root",
+  "linux_files": [
+    {
+      "src": "Contingent",
+      "dest": "usr/lib/open-code-contingent/Contingent"
+    },
+    {
+      "src": "systemdata",
+      "dest": "usr/lib/open-code-contingent/systemdata"
+    },
+    {
+      "src": "start-server.sh",
+      "dest": "usr/lib/open-code-contingent/start-server.sh",
+      "mode": "755"
+    }
+  ],
+  "debian_scripts": {
+    "postinst": "packaging/debian/postinst",
+    "prerm": "packaging/debian/prerm",
+    "postrm": "packaging/debian/postrm"
+  },
+  "signing": {
+    "cert": "packaging/certs/open-code-contingent.crt",
+    "key": "packaging/certs/open-code-contingent.key",
+    "name": "Open Code Contingent",
+    "url": "https://opencode.ai"
+  },
+  "windows": {
+    "source": "windows/app",
+    "entry": "Contingent.ps1",
+    "setup_source": "windows/setup",
+    "setup_entry": "setup.ps1"
+  }
+}

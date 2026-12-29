@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<!-- Made with Open Code (AI) for the world -->
+<html lang="en">
+<head>
+<!--
+    This preview is FULLY STANDALONE: the complete CSS chain is inline,
+    all images/favicons are data URIs and external scripts are embedded.
+    It needs no network and no other files. Rebuild: mk_standalone.py.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Preview - Open Code Kontingent (public)</title>
+    <style>
+:root {
+    color-scheme: dark;
+    --bg: #0c0c0c;
+    --panel: #161616;
+    --panel-strong: #1a1a1a;
+    --fill: #242424;
+    --fill-strong: #2e2e2e;
+    --rule: #2e2e2e;
+    --text: #fafafa;
+    --muted: #aeaeae;
+    --faint: #8f8f8f;
+    --accent: #8d9bc4;
+    --accent-strong: #485e9d;
+    --success: #8fbb9a;
+    --warning: #cf9c80;
+    --danger: #c98a88;
+    --purple: #9a90c2;
+    --blue: #8798c6;
+    --cyan: #82b2bf;
+    --green: #8fbb9a;
+    --radius: 6px;
+    --mono: "OpenTUI Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #fafafa;
+    --panel: #ffffff;
+    --panel-strong: #f2f2f2;
+    --fill: #ececec;
+    --fill-strong: #dedede;
+    --rule: #d6d6d6;
+    --text: #161616;
+    --muted: #565656;
+    --faint: #747474;
+    --accent: #485e9d;
+    --accent-strong: #354878;
+    --success: #3f7d50;
+    --warning: #9c5c36;
+    --danger: #a33e3b;
+    --purple: #6b5fa0;
+    --blue: #526a9e;
+    --cyan: #3e7887;
+    --green: #3f7d50;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    padding-top: 64px;
+}
+
+a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent);
+}
+
+.site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 40;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 0 25px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    border-bottom: 1px solid var(--rule);
+    backdrop-filter: blur(12px);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+.brand-mark {
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--text);
+    border-radius: 4px;
+    font-size: 10px;
+    line-height: 1;
+}
+
+.brand span.muted {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: auto;
+}
+
+.site-nav a {
+    padding: 7px 11px;
+    border-radius: 4px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+    background: var(--fill);
+    color: var(--text);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon-btn,
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 34px;
+    padding: 0 13px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+}
+
+.icon-btn:hover,
+.button:hover {
+    background: var(--fill);
+    border-color: var(--fill-strong);
+}
+
+.button.primary {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+}
+
+.button.primary:hover {
+    opacity: 0.86;
+}
+
+.button.link {
+    border-color: transparent;
+}
+
+.wrap {
+    width: min(1184px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+.hero {
+    padding: 56px 0 32px;
+}
+
+.eyebrow {
+    margin: 0 0 10px;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+h1 {
+    margin: 0;
+    max-width: 16ch;
+    font-family: var(--mono);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+}
+
+.hero p {
+    max-width: 60ch;
+    margin: 16px 0 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.status-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: var(--success);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 18%, transparent);
+}
+
+.status-dot.off {
+    background: var(--warning);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--warning) 18%, transparent);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding-bottom: 32px;
+}
+
+.card {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+    padding: 22px;
+}
+
+.card.wide {
+    grid-column: span 3;
+}
+
+.grid.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.card-title {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.card-note {
+    color: var(--faint);
+    font-size: 12px;
+}
+
+.metric {
+    font-family: var(--mono);
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+}
+
+.metric small {
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.metric-label {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.bar-row {
+    margin-bottom: 20px;
+}
+
+.bar-row:last-child {
+    margin-bottom: 0;
+}
+
+.bar-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 7px;
+    font-family: var(--mono);
+    font-size: 12px;
+}
+
+.bar-head span:last-child {
+    color: var(--muted);
+}
+
+.bar-track {
+    height: 8px;
+    border-radius: 2px;
+    background: var(--fill);
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--accent);
+    transition: width 0.35s ease;
+}
+
+.bar-fill.purple { background: var(--purple); }
+.bar-fill.blue { background: var(--blue); }
+.bar-fill.cyan { background: var(--cyan); }
+.bar-fill.green { background: var(--green); }
+
+.hint {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--panel-strong);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.hint.error {
+    border-color: color-mix(in srgb, var(--danger) 45%, var(--rule));
+    color: var(--danger);
+}
+
+.hint.compact {
+    margin: 18px 0 0;
+}
+
+.kv {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+}
+
+.kv.spaced {
+    margin-top: 22px;
+}
+
+.kv dt {
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.kv dd {
+    margin: 4px 0 0;
+    font-family: var(--mono);
+    font-size: 17px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 56px;
+}
+
+.site-footer {
+    border-top: 1px solid var(--rule);
+    padding: 20px 0 28px;
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.site-footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.login-wrap {
+    min-height: calc(100vh - 64px);
+    display: grid;
+    place-items: center;
+    padding: 40px 20px;
+}
+
+.login-card {
+    width: min(420px, 100%);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+    padding: 30px;
+}
+
+.login-card h1 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.login-card p {
+    color: var(--muted);
+    margin: 0 0 26px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 11px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 13px;
+}
+
+.field input:focus,
+.field select:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.field .sub {
+    margin-top: 6px;
+    color: var(--faint);
+    font-size: 12px;
+}
+
+.tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--rule);
+    overflow-x: auto;
+}
+
+.tab {
+    padding: 11px 14px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.tab.active {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+}
+
+.panel {
+    display: none;
+    padding-top: 26px;
+}
+
+.panel.active {
+    display: block;
+}
+
+.masked-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--panel-strong);
+    user-select: none;
+}
+
+.masked-row .label {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.masked-row .stars {
+    font-family: var(--mono);
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    color: var(--text);
+}
+
+.masked-row .empty {
+    color: var(--faint);
+    font-size: 12px;
+}
+
+.secret-edit {
+    margin-top: 8px;
+}
+
+.sett-subtitle-row {
+    margin-top: .8rem;
+}
+
+.radio-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--panel-strong);
+    margin-bottom: 10px;
+}
+
+.radio-row input {
+    margin-top: 4px;
+    accent-color: var(--accent);
+}
+
+.radio-row strong {
+    display: block;
+    font-family: var(--mono);
+    font-size: 13px;
+}
+
+.radio-row small {
+    color: var(--muted);
+}
+
+details.help {
+    margin-top: 16px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 12px 14px;
+    background: var(--panel-strong);
+}
+
+details.help summary {
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+details.help details {
+    margin: 12px 0 0 14px;
+    border-left: 1px solid var(--rule);
+    padding-left: 14px;
+}
+
+details.help details summary {
+    color: var(--muted);
+}
+
+details.help p,
+details.help ol {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.save-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 26px;
+    padding: 14px 0;
+    border-top: 1px solid var(--rule);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px);
+}
+
+.save-bar .note {
+    color: var(--faint);
+    font-size: 12px;
+}
+
+.help-bubble {
+    position: fixed;
+    z-index: 60;
+    max-width: 250px;
+    padding: 9px 11px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--panel-strong);
+    color: var(--muted);
+    font-size: 12px;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(14px, 14px);
+    transition: opacity 0.12s ease;
+}
+
+.help-bubble.visible {
+    opacity: 1;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: none;
+    place-items: center;
+    background: rgba(0, 0, 0, 0.62);
+}
+
+.modal-backdrop.open {
+    display: grid;
+}
+
+.modal {
+    width: min(420px, calc(100% - 32px));
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+    padding: 24px;
+}
+
+.modal h2 {
+    margin: 0 0 12px;
+    font-family: var(--mono);
+    font-size: 16px;
+}
+
+.modal p {
+    color: var(--muted);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 80;
+    padding: 11px 15px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--panel-strong);
+    font-family: var(--mono);
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.toast.visible {
+    opacity: 1;
+}
+
+@media (max-width: 850px) {
+    .grid,
+    .grid.two { grid-template-columns: 1fr; }
+    .card.wide { grid-column: auto; }
+    .site-nav { display: none; }
+    .wrap { width: calc(100% - 32px); }
+    .hero { padding-top: 36px; }
+}
+
+</style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const root = document.documentElement;
+            const storedKey = 'ock-theme';
+            const toggle = document.getElementById('theme-toggle');
+            const browserLight = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+            function applyTheme(theme) {
+                root.dataset.theme = theme;
+                if (!toggle) return;
+                const label = toggle.querySelector('.theme-label');
+                if (label) label.textContent = 'Theme: ' + (theme === 'dark' ? 'Dunkel' : 'Hell');
+                toggle.setAttribute('aria-label', theme === 'dark' ? 'Helles Design aktivieren' : 'Dunkles Design aktivieren');
+                toggle.setAttribute('aria-pressed', theme === 'dark' ? 'false' : 'true');
+            }
+            const manual = localStorage.getItem(storedKey);
+            applyTheme(manual || (browserLight && browserLight.matches ? 'light' : 'dark'));
+            if (browserLight && !manual) {
+                const followBrowser = function (event) {
+                    if (!localStorage.getItem(storedKey)) applyTheme(event.matches ? 'light' : 'dark');
+                };
+                if (browserLight.addEventListener) browserLight.addEventListener('change', followBrowser);
+                else if (browserLight.addListener) browserLight.addListener(followBrowser);
+            }
+            if (toggle) toggle.addEventListener('click', function () {
+                const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                localStorage.setItem(storedKey, next);
+                applyTheme(next);
+            });
+        });
+    </script>
+    <style>
+        body { padding-top: 0; }
+        .site-header { position: relative; }
+        .preview-section { border-top: 1px solid var(--rule); padding: 28px 0 12px; }
+        .preview-title { margin: 0 0 20px; font-family: var(--mono); font-size: 13px; text-transform: uppercase; color: var(--accent); }
+        .preview-frame { border: 1px solid var(--rule); border-radius: var(--radius); padding: 20px; background: var(--bg); }
+        .win-frame { width: 680px; max-width: 100%; margin: 0 auto; border: 1px solid var(--rule); border-radius: 4px; padding: 24px; background: var(--bg); }
+        .win-title { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+        .win-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+        .preview-section .hero { padding-top: 20px; }
+        .preview-section .actions { padding-bottom: 0; }
+        .preview-section .save-bar { position: relative; }
+        .win-frame.light { background: #fafafa; border-color: #d6d6d6; color: #161616; }
+        .win-frame.light .bar-track { background: #e8e8e8; }
+        .win-frame.light .button { background: #fff; color: #161616; border-color: #d6d6d6; }
+        .win-frame.light .card-note, .win-frame.light .status-line { color: #555; }
+        .win-note { color: var(--muted); font-size: 12px; margin: 0 0 14px; }
+        .bar-fill.p12 { width: 12%; }
+        .bar-fill.p38 { width: 38%; }
+        .bar-fill.p64 { width: 64%; }
+        .win-h1 { font-size: 26px; margin: 0 0 16px; }
+        .win-footer { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#"><span class="brand-mark">OC</span><span>Open Code</span><span class="muted">/ Kontingent</span></a>
+        <nav class="site-nav">
+            <a href="#" class="active">Kontingent</a>
+            <a href="#">Settings</a>
+        </nav>
+        <div class="header-actions">
+            <button class="icon-btn theme-toggle" id="theme-toggle" type="button" title="Design wechseln"><span class="theme-label">Theme</span></button>
+            <a class="icon-btn" href="#">Sign out</a>
+        </div>
+    </header>
+
+    <div class="wrap">
+        <section class="preview-section">
+            <h2 class="preview-title">1 / Anmeldung (Web-UI)</h2>
+            <div class="preview-frame">
+                <div class="login-wrap">
+                    <form class="login-card" onsubmit="return false">
+                        <p class="eyebrow">Open Code / Sign in</p>
+                        <h1>Sign in</h1>
+                        <p>This interface is password protected. The default is admin / admin.</p>
+                        <div class="field"><label>Benutzername</label><input type="text" value="admin" readonly></div>
+                        <div class="field"><label>Passwort</label><input type="password" value="admin" readonly></div>
+                        <button class="button primary" type="button">Sign in</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="preview-section">
+            <h2 class="preview-title">2 / Quota dashboard (Web-UI)</h2>
+            <div class="preview-frame">
+                <div class="hero">
+                    <p class="eyebrow">Open Code / Account</p>
+                    <h1>Your quota</h1>
+                    <p>Live view of your Open Code usage. Die Werte kommen direkt von den
+                        Console-Endpunkten deines Workspaces und werden nicht dauerhaft gespeichert.</p>
+                    <div class="status-line"><span class="status-dot"></span><span>API connected</span><span>/</span><span>Aktualisiert 21.11.2026 13:10:00</span></div>
+                </div>
+                <section class="grid">
+                    <article class="card wide">
+                        <div class="card-head"><span class="card-title">Go quota</span><span class="card-note">Kein Go-Abo aktiv – die Prozentbalken bleiben leer.</span></div>
+                        <div class="bar-row"><div class="bar-head"><span>5 hours</span><span>12 %</span></div><div class="bar-track"><div class="bar-fill purple p12"></div></div></div>
+                        <div class="bar-row"><div class="bar-head"><span>week</span><span>38 %</span></div><div class="bar-track"><div class="bar-fill blue p38"></div></div></div>
+                        <div class="bar-row"><div class="bar-head"><span>month</span><span>64 %</span></div><div class="bar-track"><div class="bar-fill cyan p64"></div></div></div>
+                    </article>
+                    <article class="card">
+                        <div class="card-head"><span class="card-title">This month</span><span class="card-note">UTC</span></div>
+                        <div class="metric">$12,48</div><div class="metric-label">Ausgegeben seit dem 1. des Monats</div>
+                        <dl class="kv spaced"><div><dt>Requests</dt><dd>1.204</dd></div><div><dt>Tokens</dt><dd>24.810.552</dd></div></dl>
+                    </article>
+                    <article class="card">
+                        <div class="card-head"><span class="card-title">Total</span><span class="card-note">seit Kontobeginn</span></div>
+                        <div class="metric">$94,23</div><div class="metric-label">Bisher ausgegeben</div>
+                        <dl class="kv spaced"><div><dt>Requests</dt><dd>3.568</dd></div><div><dt>Modelle</dt><dd>21</dd></div></dl>
+                    </article>
+                    <article class="card">
+                        <div class="card-head"><span class="card-title">Balance</span><span class="card-note">optional</span></div>
+                        <div class="metric">$2,41</div><div class="metric-label">Balance aus der Console-Sitzung.</div>
+                    </article>
+                </section>
+                <div class="actions">
+                    <a class="button primary" href="https://opencode.ai/console/login">Top up quota ↗</a>
+                    <a class="button" href="#">Settings</a>
+                    <button class="button" type="button">Refresh</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="preview-section">
+            <h2 class="preview-title">3 / Settings: Credentials</h2>
+            <div class="preview-frame">
+                <div class="hero"><p class="eyebrow">Open Code / Settings</p><h1>Settings</h1>
+                    <p>Credentials are stored encrypted. After saving, only asterisks are shown.</p></div>
+                <div class="grid two">
+                    <div class="card"><div class="card-head"><span class="card-title">Open Code</span></div>
+                        <div class="field"><div class="masked-row"><span class="label">Username</span><span class="stars">****************</span></div></div>
+                        <div class="field"><div class="masked-row"><span class="label">Password</span><span class="stars">****************</span></div></div>
+                        <div class="field"><div class="masked-row"><span class="label">API-Key</span><span class="stars">****************</span></div></div>
+                        <div class="field"><div class="masked-row"><span class="label">Session cookie</span><span class="stars">****************</span></div></div>
+                    </div>
+                    <div class="card"><div class="card-head"><span class="card-title">Web interface</span></div>
+                        <div class="field"><label>Username</label><input type="text" value="admin" readonly></div>
+                        <div class="field"><label>New web password</label><input type="password" placeholder="Leave empty = unchanged" readonly></div>
+                        <button class="button" type="button">Clear credentials</button>
+                    </div>
+                </div>
+                <div class="save-bar"><span class="note">Empty fields stay unchanged.</span><button class="button primary" type="button">Save</button></div>
+            </div>
+        </section>
+
+        <section class="preview-section">
+            <h2 class="preview-title">4 / Settings: Server and Security</h2>
+            <div class="preview-frame">
+                <div class="grid two">
+                    <div class="card"><div class="card-head"><span class="card-title">Web server</span><span class="card-note">Port</span></div>
+                        <div class="field"><label>Port</label><input type="number" value="8094" readonly><div class="sub">Default port for this project: 8094. Restart the server after changing it.</div></div>
+                    </div>
+                    <div class="card"><div class="card-head"><span class="card-title">Web interface access</span></div>
+                        <label class="radio-row"><input type="radio" checked><span><strong>Local only</strong><small>Default. Only reachable on this computer.</small></span></label>
+                        <label class="radio-row"><input type="radio"><span><strong>Public</strong><small>Network access; the password stays active.</small></span></label>
+                        <div class="sett-subtitle-row"><label class="sett-subtitle">Login</label></div>
+                        <label class="radio-row"><input type="radio" checked><span><strong>Show login</strong><small>Standard. Jeder Besuch fragt zuerst nach der Anmeldung.</small></span></label>
+                        <label class="radio-row"><input type="radio"><span><strong>Bypass login</strong><small>No login: page AND settings open directly.</small></span></label>
+                        <div class="sub">Only for a trusted home network - ideally together with 'Local only'.</div>
+                        <details class="help" open><summary>Use as a web app in the application launcher</summary>
+                            <details open><summary>On the local machine</summary><ol><li>Open the page via <code>localhost:8094</code> in the browser.</li><li>Choose 'Webapps' in the application launcher.</li><li>Add the page as a web app.</li></ol></details>
+                            <details open><summary>On a remote client</summary><ol><li>Enter the following in your terminal on the remote client: <code>ssh -L 8094:localhost:8094 user@your-servers-ip</code></li><li>Open the address in the browser: <code>localhost:8094</code></li></ol></details>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="preview-section">
+            <h2 class="preview-title">5 / Settings: Translation</h2>
+            <div class="preview-frame">
+                <div class="card">
+                    <div class="card-head"><span class="card-title">Translation</span></div>
+                    <div class="hint">Currently used: MyMemory</div>
+                    <div class="field"><label for="libretranslate-url">LibreTranslate address (URL)</label>
+                        <input type="text" id="libretranslate-url" value="http://localhost:5000" readonly></div>
+                    <div class="field"><label>Choose a translation service:</label></div>
+                    <label class="radio-row"><span><input type="radio" checked><strong>Automatic (recommended)</strong>
+                        <small>Use LibreTranslate if it is available, otherwise MyMemory, then Google Cloud Translate.</small></span></label>
+                    <label class="radio-row"><span><input type="radio"><strong>Only LibreTranslate</strong>
+                        <small>Always use your own LibreTranslate server.</small></span></label>
+                    <label class="radio-row"><span><input type="radio"><strong>Only MyMemory</strong>
+                        <small>Always use the free MyMemory web service.</small></span></label>
+                    <label class="radio-row"><span><input type="radio"><strong>Only Google Cloud Translate</strong>
+                        <small>Always use the Google Cloud Translate web service.</small></span></label>
+                    <label class="radio-row"><span><input type="radio"><strong>No Translation</strong>
+                        <small>Only english. Resource friendly and very fast.</small></span></label>
+                </div>
+            </div>
+        </section>
+
+        <section class="preview-section">
+            <h2 class="preview-title">6 / Settings: Help</h2>
+            <div class="preview-frame">
+                <div class="card">
+                    <div class="card-head"><span class="card-title">Data sources</span></div>
+                    <ul>
+                        <li>API status and model list: <code>/zen/v1/models</code></li>
+                        <li>Go percentage: <code>/zen/go/v1/usage</code> - with a Go subscription only</li>
+                        <li>Usage and cost: <code>/console/api/usage/summary</code> and <code>/console/api/usage/cost-by-day</code></li>
+                        <li>Balance: <code>/console/api/billing/status</code> - needs the console session cookie</li>
+                    </ul>
+                    <details class="help" open><summary>Console session cookie for the balance</summary>
+                        <details open><summary>Where do I find the cookie?</summary><ol><li>Sign in at <code>https://opencode.ai/console/login</code>.</li><li>Press <code>F12</code> → <strong>Application</strong> or <strong>Storage</strong> → <strong>Cookies</strong> → <code>opencode.ai</code>.</li><li>Find the <code>auth</code> cookie and copy its value.</li><li>Paste the value into <strong>Session cookie</strong> in the <strong>Credentials</strong> tab and save.</li></ol></details>
+                        <details open><summary>Alternatively, via the Network tab</summary><ol><li>Press <code>F12</code> with the console open and reload the page.</li><li>Select a request and look for <code>Cookie: auth=...</code> in the request header.</li><li>Copy only the part after <code>auth=</code> - not <code>auth=</code> itself.</li></ol></details>
+                        <details open><summary>Read it with a browser add-on</summary><ol><li>Install a trusted add-on that can show cookies (for example, a cookie editor).</li><li>Be signed in to the console and show the cookies for <code>opencode.ai</code>.</li><li>Find the <code>auth</code> cookie and copy its value.</li><li>Paste the value into <strong>Session cookie</strong> in the <strong>Credentials</strong> tab and save.</li></ol></details>
+                        <details open><summary>Why is it needed?</summary><p>Only for the balance shown by <code>/console/api/billing/status</code>. Without the cookie, quota and cost remain visible with the API key; the balance card then shows "Balance is only visible with a console session".</p><p>The value is stored encrypted in <code>~/.config/open-code-kontingent-public/credentials.bin</code>. When the session expires, simply enter a fresh cookie.</p></details>
+                        <p class="card-note">Cookies are only created when they are allowed in the browser and no add-ons block saving or reading them. If the cookie is missing, check the browser settings and installed add-ons first.</p>
+                    </details>
+                    <p class="card-note">No usage data is stored permanently. Only the entered credentials are stored encrypted in the user profile.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="preview-section">
+            <h2 class="preview-title">7 / Windows GUI (local, no password)</h2>
+            <div class="preview-frame">
+                <p class="win-note">The Windows interface follows the system theme: dark or light.</p>
+                <div class="win-frame">
+                    <div class="win-title">OPEN CODE / ACCOUNT - DARK</div>
+                    <h1 class="win-h1">Your quota</h1>
+                    <div class="status-line"><span class="status-dot"></span><span>Status: API connected</span></div>
+                    <div class="bar-row"><div class="bar-head"><span>5 hours</span><span>12 %</span></div><div class="bar-track"><div class="bar-fill purple p12"></div></div></div>
+                    <div class="bar-row"><div class="bar-head"><span>week</span><span>38 %</span></div><div class="bar-track"><div class="bar-fill blue p38"></div></div></div>
+                    <div class="bar-row"><div class="bar-head"><span>month</span><span>64 %</span></div><div class="bar-track"><div class="bar-fill cyan p64"></div></div></div>
+                    <dl class="kv spaced"><div><dt>This month</dt><dd>$12,48</dd></div><div><dt>Total</dt><dd>$94,23</dd></div><div><dt>Requests</dt><dd>1.204</dd></div></dl>
+                    <div class="win-buttons"><button class="button" type="button">Refresh</button><button class="button primary" type="button">Top up quota</button><button class="button" type="button">Credentials</button><button class="button" type="button">Exit</button></div>
+                    <p class="card-note win-footer">Made with Open Code (AI) for the world</p>
+                </div>
+            </div>
+                        <div class="win-frame light">
+                    <div class="win-title">OPEN CODE / ACCOUNT - LIGHT</div>
+                    <h1 class="win-h1">Your quota</h1>
+                    <div class="status-line"><span class="status-dot"></span><span>Status: API connected</span></div>
+                    <div class="bar-row"><div class="bar-head"><span>month</span><span>64 %</span></div><div class="bar-track"><div class="bar-fill cyan p64"></div></div></div>
+                    <dl class="kv spaced"><div><dt>This month</dt><dd>$12,48</dd></div><div><dt>Total</dt><dd>$94,23</dd></div></dl>
+                    <div class="win-buttons"><button class="button" type="button">Refresh</button><button class="button primary" type="button">Top up quota</button><button class="button" type="button">Exit</button></div>
+                </div>
+        </section>
+    </div>
+
+    <footer class="site-footer"><div class="wrap"><span>Made with Open Code (AI) for the world</span><span>Preview – Open Code Kontingent 1.0.0</span></div></footer>
+    <div class="help-bubble" id="help-bubble"></div>
+    <div class="toast" id="toast"></div>
+</body>
+</html>

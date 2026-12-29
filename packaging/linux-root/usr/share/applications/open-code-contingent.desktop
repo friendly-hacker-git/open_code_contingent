@@ -1,0 +1,10 @@
+# Made with Open Code (AI) for the world
+[Desktop Entry]
+Name=Open Code Contingent
+Comment=Show your live Open Code quota
+Exec=open-code-contingent
+Icon=open-code-contingent
+Terminal=false
+Type=Application
+Categories=Utility;Network;
+StartupNotify=true
