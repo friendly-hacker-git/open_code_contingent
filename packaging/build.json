@@ -18,13 +18,17 @@
       "php-cli (>= 8.2)",
       "php-curl",
       "curl",
-      "ca-certificates"
+      "ca-certificates",
+      "php-mbstring",
+      "php-mysql"
     ],
     "rpm": [
       "php-cli",
       "php-curl",
       "curl",
-      "ca-certificates"
+      "ca-certificates",
+      "php-mbstring",
+      "php-mysql"
     ],
     "arch": [
       "php",
