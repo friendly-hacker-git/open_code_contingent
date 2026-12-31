@@ -17,6 +17,27 @@ function ock_is_loopback(string $ip): bool
     return in_array($ip, ['127.0.0.1', '::1'], true);
 }
 
+function ock_login_url(): string
+{
+    /* Absolute address of login.php, derived from DOCUMENT_ROOT and
+       this file's location. RELATIVE redirects ("Location: login.php")
+       end in an infinite redirect loop under the built-in PHP server:
+       nonexistent paths fall back to the nearest index.php, whose
+       guard then redirects RELATIVELY again - every call of e.g.
+       /settings/ while logged out (or any wrong path) spun forever
+       (found in the 2026-12-31 test round). Under Apache in a
+       subfolder the computed address stays correct as well. */
+    $docRoot = isset($_SERVER['DOCUMENT_ROOT']) && is_string($_SERVER['DOCUMENT_ROOT'])
+        ? rtrim(str_replace('\\', '/', $_SERVER['DOCUMENT_ROOT']), '/') : '';
+    $fsHere  = str_replace('\\', '/', __DIR__);
+    if ($docRoot !== '' && strpos($fsHere . '/', $docRoot . '/') === 0) {
+        $web  = substr($fsHere, strlen($docRoot));        /* "/scripts" or "/Contingent/scripts" */
+        $base = preg_replace('#/scripts$#', '', $web);   /* app base: "" or "/Contingent" */
+        return ($base === '' ? '' : $base) . '/login.php';
+    }
+    return 'login.php'; /* last fallback: the old relative address */
+}
+
 function ock_enforce_security(): void
 {
     $settings = ock_load_settings();
@@ -43,7 +64,7 @@ function ock_require_login(): void
         return;
     }
     if (empty($_SESSION['ock_user'])) {
-        header('Location: login.php');
+        header('Location: ' . ock_login_url());
         exit;
     }
 }
