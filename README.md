@@ -17,13 +17,13 @@ Made with Open Code (AI) for the world
 
 
 
-Ever wanted to be able following your Contingent usage live without
+Ever wanted to be able to follow your Contingent usage live without
 having to be logged into the Open Code Console all the time?
 Ever wanted to view the contingent usage of your Open Code Server
-live on from all of your plattforms you use it from?
+live from all of your platforms?
 
 
-This tool brings you all the transparency and infos you need!
+This tool brings you all the transparency and info you need!
 
 
 
